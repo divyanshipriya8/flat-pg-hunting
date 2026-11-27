@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GharKhoj - PG / Flat Finder | Divyanshi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{
+min-height:100vh;padding:15px;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ffd452 100%);
+background-size: 400% 400%;
+animation: bgMove 12s ease infinite;
+}
+@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.header{
+background: rgba(255,255,255,0.15);
+backdrop-filter: blur(15px);
+border:1px solid rgba(255,255,255,0.4);
+color:white;padding:22px;border-radius:22px;text-align:center;
+box-shadow:0 8px 30px rgba(0,0,0,0.2);
+}
+.header h1{font-size:30px;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
+.header p{font-size:13px;margin-top:6px;opacity:.95}
+.card{
+background: rgba(255,255,255,0.92);
+backdrop-filter: blur(10px);
+padding:16px;border-radius:18px;margin-top:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+border:1px solid white;
+}
+input,select{width:100%;padding:12px;margin:6px 0;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px;background:white}
+label{font-size:13px;font-weight:bold}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;color:white;background:linear-gradient(90deg,#7c3aed,#db2777);margin-top:8px;box-shadow:0 4px 15px rgba(219,39,119,.4)}
+.filter{display:flex;gap:8px}.filter select{flex:1}
+.pg-card{
+background:white;border-radius:18px;margin-top:14px;overflow:hidden;
+box-shadow:0 8px 25px rgba(0,0,0,0.18);
+}
+.pg-img{
+height:130px;display:flex;align-items:center;justify-content:center;font-size:60px;color:white;
+background: linear-gradient(135deg, #a855f7, #ec4899, #f97316);
+}
+.pg-body{padding:14px}
+.price{font-size:24px;font-weight:900;color:#7c3aed}
+.price span{font-size:13px;color:#666;font-weight:400}
+.badge{display:inline-block;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:bold;color:white;margin:2px}
+.girls{background:#ec4899}.boys{background:#2563eb}.both{background:#7c3aed}.avail{background:#16a34a}.full{background:#6b7280}
+.amen{font-size:13px;background:#f3e8ff;padding:5px 9px;border-radius:20px;display:inline-block;margin:2px}
+.small{font-size:13px;color:#555;margin:4px 0}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions a{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:10px;font-size:14px;font-weight:bold;color:white}
+.call{background:#2563eb}.wa{background:#25D366}
+.compare{background:#fef9c3;padding:12px;border-radius:12px;margin-top:12px;border:1px dashed #eab308}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+table th,table td{border:1px solid #eee;padding:8px;text-align:left}
+table th{background:#f3e8ff}
+.footer{text-align:center;font-size:12px;color:white;margin:20px 0;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+.emoji-float{position:fixed;font-size:28px;opacity:.25;pointer-events:none;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+</style>
+</head>
+<body>
+<span class="emoji-float" style="top:10%;left:5%">🏠</span>
+<span class="emoji-float" style="top:20%;right:8%;animation-delay:1s">🛏️</span>
+<span class="emoji-float" style="bottom:15%;left:10%;animation-delay:2s">🔑</span>
+<span class="emoji-float" style="bottom:25%;right:5%;animation-delay:1.5s">📍</span>
+
+<div class="header">
+<h1>🏠 GharKhoj</h1>
+<p>Rohtas me PG / Flat Dhoondhna Ab Aasan<br>Broker Nahi, Direct Owner Se Baat Karo<br>Made by Divyanshi Priya ✨</p>
+</div>
+
+<!-- ADD PG -->
+<div class="card">
+<h3>➕ Apna PG / Flat Add Karo (Owner)</h3>
+<input id="pgName" placeholder="PG / Flat ka Naam - Ex: Sharma PG">
+<input id="owner" placeholder="Owner ka Naam">
+<input id="phone" placeholder="Phone - 10 digit">
+<div class="filter">
+<select id="locality">
+<option value="">Locality Chuno</option>
+<option>Sasaram Station</option><option>College Road Sasaram</option><option>Dehri Station</option><option>Bikramganj</option><option>Nokha</option><option>Near Market</option>
+</select>
+<select id="forWhom">
+<option value="Girls">Girls PG</option><option value="Boys">Boys PG</option><option value="Both">Girls + Boys</option><option value="Family">Family Flat</option>
+</select>
+</div>
+<div class="filter">
+<input id="rent" type="number" placeholder="Rent / Month - Ex: 3500">
+<select id="sharing">
+<option value="Single">Single Room</option><option value="Double">Double Sharing</option><option value="Triple">Triple Sharing</option><option value="1BHK">1 BHK Flat</option><option value="2BHK">2 BHK Flat</option>
+</select>
+</div>
+<label><input type="checkbox" id="wifi" checked style="width:auto"> WiFi &nbsp; <input type="checkbox" id="food" checked style="width:auto"> Food &nbsp; <input type="checkbox" id="avail" checked style="width:auto"> Room Available Hai</label>
+<button class="btn" onclick="addPG()">PG Add Karo 🏠</button>
+</div>
+
+<!-- SEARCH -->
+<div class="card">
+<h3>🔍 PG Dhoondho</h3>
+<div class="filter">
+<select id="fLocality" onchange="render()">
+<option value="">Sab Locality</option>
+<option>Sasaram Station</option><option>College Road Sasaram</option><option>Dehri Station</option><option>Bikramganj</option><option>Nokha</option><option>Near Market</option>
+</select>
+<select id="fFor" onchange="render()">
+<option value="">Sab Ke Liye</option><option value="Girls">Girls</option><option value="Boys">Boys</option><option value="Family">Family</option>
+</select>
+</div>
+<div class="filter">
+<select id="fBudget" onchange="render()">
+<option value="">Sab Budget</option><option value="3000">₹3000 se Kam</option><option value="5000">₹3000 - ₹5000</option><option value="10000">₹5000 se Zyada</option>
+</select>
+<select id="sort" onchange="render()">
+<option value="low">Sasta Pehle</option><option value="high">Mehenga Pehle</option>
+</select>
+</div>
+<label><input type="checkbox" id="onlyAvail" checked onchange="render()" style="width:auto"> Sirf Khali Room Dikhao</label>
+</div>
+
+<div id="compare"></div>
+<div id="list"></div>
+<p class="footer">GharKhoj • Rohtas, Bihar • By Divyanshi Priya<br>Broker ko ₹2000 mat do, direct owner se baat karo!</p>
+
+<script>
+let pgs = JSON.parse(localStorage.getItem('gharkhoj') || '[]');
+if(pgs.length===0){
+pgs=[
+{name:"Sharma PG",owner:"Ramesh Sharma",phone:"9876543210",locality:"Sasaram Station",forWhom:"Girls",rent:3500,sharing:"Double",wifi:true,food:true,available:true,emoji:"🏠"},
+{name:"Gupta Boys PG",owner:"Suresh Gupta",phone:"9123456789",locality:"College Road Sasaram",forWhom:"Boys",rent:2800,sharing:"Triple",wifi:true,food:false,available:true,emoji:"🛏️"},
+{name:"Priya Flat - 1BHK",owner:"Anita Devi",phone:"9988776655",locality:"Dehri Station",forWhom:"Family",rent:6000,sharing:"1BHK",wifi:true,food:false,available:false,emoji:"🏡"}
+];
+save();
+}
+function save(){localStorage.setItem('gharkhoj',JSON.stringify(pgs));}
+function addPG(){
+let name=document.getElementById('pgName').value.trim();
+let owner=document.getElementById('owner').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let locality=document.getElementById('locality').value;
+let forWhom=document.getElementById('forWhom').value;
+let rent=Number(document.getElementById('rent').value)||0;
+let sharing=document.getElementById('sharing').value;
+let wifi=document.getElementById('wifi').checked;
+let food=document.getElementById('food').checked;
+let available=document.getElementById('avail').checked;
+if(!name||!phone||!locality||!rent){alert('Naam, Phone, Locality, Rent bharo!');return;}
+pgs.unshift({name,owner,phone,locality,forWhom,rent,sharing,wifi,food,available,emoji:"🏠"});
+save();render();
+alert('Badhai! '+name+' add ho gaya 🎉');
+}
+function delPG(i){if(confirm('Delete karna hai?')){pgs.splice(i,1);save();render();}}
+function render(){
+let fl=document.getElementById('fLocality').value;
+let ff=document.getElementById('fFor').value;
+let fb=document.getElementById('fBudget').value;
+let sort=document.getElementById('sort').value;
+let only=document.getElementById('onlyAvail').checked;
+let filtered=pgs.filter(p=>{
+if(fl && p.locality!==fl) return false;
+if(ff && p.forWhom!==ff && p.forWhom!=='Both') return false;
+if(fb==='3000' && p.rent>=3000) return false;
+if(fb==='5000' && (p.rent<3000||p.rent>5000)) return false;
+if(fb==='10000' && p.rent<=5000) return false;
+if(only && !p.available) return false;
+return true;
+});
+if(sort==='low') filtered.sort((a,b)=>a.rent-b.rent);
+if(sort==='high') filtered.sort((a,b)=>b.rent-a.rent);
+
+let comp='';
+if(filtered.length>0){
+let min=Math.min(...filtered.map(p=>p.rent));
+let max=Math.max(...filtered.map(p=>p.rent));
+comp=`<div class="card"><h3>📊 Rent Comparison - ${fl||'Sab Area'}</h3><div class="compare">Sabse Sasta: <b style="color:#16a34a">₹${min}/month - ${filtered.find(p=>p.rent===min).name}</b><br>Sabse Mehenga: ₹${max} | Aap Bachayenge: <b>₹${max-min}/month = ₹${(max-min)*12} / saal</b></div>
+<table><tr><th>PG / Flat</th><th>Rent</th><th>Sharing</th></tr>${filtered.map(p=>`<tr><td><b>${p.name}</b><br><small>${p.locality}</small></td><td>₹${p.rent}</td><td>${p.sharing}</td></tr>`).join('')}</table></div>`;
+}
+document.getElementById('compare').innerHTML=comp;
+
+let html='';
+if(filtered.length===0) html='<div class="card" style="text-align:center">Is area me koi PG nahi mila 😔<br>Filter badlo ya khud add karo!</div>';
+filtered.forEach(p=>{
+let idx=pgs.indexOf(p);
+let badge = p.forWhom==='Girls'?'girls':p.forWhom==='Boys'?'boys':'both';
+html+=`<div class="pg-card">
+<div class="pg-img">${p.emoji}</div>
+<div class="pg-body">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">${p.name}</b><span class="badge ${p.available?'avail':'full'}">${p.available?'● ROOM KHALI':'○ FULL'}</span></div>
+<p class="small">👤 Owner: ${p.owner} &nbsp; 📍 ${p.locality}</p>
+<p class="price">₹${p.rent}<span> /month • ${p.sharing} • ${p.forWhom}</span></p>
+<div style="margin:6px 0">${p.wifi?'<span class="amen">📶 WiFi</span>':''} ${p.food?'<span class="amen">🍱 Food</span>':''} <span class="amen">💡 Light</span> <span class="amen">💧 Pani</span></div>
+<p class="small">📞 +91 ${p.phone}</p>
+<div class="actions">
+<a class="call" href="tel:+91${p.phone}">📞 Call Owner</a>
+<a class="wa" href="https://wa.me/91${p.phone}?text=${encodeURIComponent('Namaste! GharKhoj se number mila. '+p.name+' me room dekhna hai. Rent ₹'+p.rent+' hai na? Kab aa sakte hain?')}">💬 WhatsApp</a>
+</div>
+<button onclick="delPG(${idx})" style="margin-top:8px;padding:6px 12px;border:none;background:#fee2e2;border-radius:20px;cursor:pointer;font-size:12px">Delete</button>
+</div></div>`;
+});
+document.getElementById('list').innerHTML=`<div class="card"><b>${filtered.length} PG / Flat Mile</b> - Direct Owner Se Baat Karo, Broker Ko Paise Mat Do!</div>`+html;
+}
+render();
+</script>
+</body>
+</html>
